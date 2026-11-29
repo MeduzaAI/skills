@@ -11,6 +11,10 @@ Take one piece of work to a draft PR that is built test-first, reviewed and show
 
 **Rework** → read as in step 1, check out the existing branch (in its worktree when given), change exactly what the feedback asks, test-first where behaviour changes, then run steps 3 to 6, pushing to the existing PR or opening one if there is none yet. Step 2's limits apply to rework too.
 
+A PR on top of another PR inherits its review. Before reworking it, restacking it or resolving its conflicts, read the review comments on every PR below it in the stack, and the rules those reviews added to the repo's docs. Apply each one that fits this PR's code too, in the same push, and list in the PR what you carried up.
+
+A review comment or a repo rule that disagrees with the plan or the issue wins: make the change and note it under Deviations. Never answer a comment with "the issue says so".
+
 ## 1. Read
 
 What to build, with its decisions; a ticket → fetch it and state its title. The repo's `AGENTS.md`/`CLAUDE.md`, the path rules matching the files you will touch, and the files the work names; none named → a targeted search for the code it changes. No codebase survey, and no re-research of facts already given with a source.
@@ -24,6 +28,8 @@ Create the branch from the base, per the repo's naming convention, before the fi
 A small deviation (a wrong path, a missed import) gets the smallest fix and one line under Deviations.
 
 Changing the agreed shape or a signature other work relies on, contradicting a decision, or choosing between options the brief left open is the user's call. Ask with a question tool, 2 to 3 options, and continue with the answer. Nobody to answer (you run as a subagent) → leave the work on disk and return Blocked.
+
+A screen follows its prototype. Building it differently, or leaving part of it out, is the user's call: ask before building, as for any change to the agreed shape.
 
 ## 3. Check
 
