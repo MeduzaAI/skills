@@ -1,5 +1,17 @@
 # meduza
 
+## 3.4.0
+
+### Minor Changes
+
+- [#21](https://github.com/MeduzaAI/skills/pull/21) [`883b37f`](https://github.com/MeduzaAI/skills/commit/883b37f96d3093edd0d3a2a877db9f8dc5d25a3d) Thanks [@mattaliev](https://github.com/mattaliev)! - `plan` gains a Prepare step before slicing (spikes, approved prototypes, the user's setup checklist, rollout) and runs its gap check before the user first sees the plan; `implement` carries review comments up a stack, lets a comment or repo rule win over the plan, and builds each screen to its prototype.
+
+- [#21](https://github.com/MeduzaAI/skills/pull/21) [`883b37f`](https://github.com/MeduzaAI/skills/commit/883b37f96d3093edd0d3a2a877db9f8dc5d25a3d) Thanks [@mattaliev](https://github.com/mattaliev)! - `retro` keeps its issues and final report in the work's tracker project, checks each proposed rule text with a fresh reader, shows a large change as the issue to file, applies a rule the user states as the final text, and takes `later` as a verdict.
+
+### Patch Changes
+
+- [#21](https://github.com/MeduzaAI/skills/pull/21) [`883b37f`](https://github.com/MeduzaAI/skills/commit/883b37f96d3093edd0d3a2a877db9f8dc5d25a3d) Thanks [@mattaliev](https://github.com/mattaliev)! - `pr` and `verify` embed every piece of evidence in the PR body, never a link to a file or another page; `build` reports a PR as Done only when `verify` proved every Flow, otherwise Unproved with the count.
+
 ## 3.3.1
 
 ### Patch Changes
