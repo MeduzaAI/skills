@@ -17,7 +17,7 @@ Default to the current branch against the repo's default branch: no PR yet → o
 - **Shape**: `meduza:show-me` on the branch diff against its base; embed the single smallest view it returns.
 - **Where to look**: one to three places where a wrong call would hurt (data and migrations, auth, money, public contracts, irreversible actions), each as `file:line` and the question the reviewer should ask. Then, when there was a plan or a review, one line each for decisions made beyond it and findings the author declined. Nothing risky → say so with the reason.
 - **Tests**: each planned case → the test that covers it, one line each.
-- **Verification**: one visible status line (where it ran, flows proved out of total, bugs found), and the flow table, evidence links and human QA steps collapsed. Not verified yet → "Not verified yet".
+- **Verification**: one visible status line (where it ran, flows proved out of total, bugs found), and the flow table, evidence and human QA steps collapsed. Evidence (video, GIF, screenshot, API table, log) is embedded so it plays, renders or reads in the body itself; never a link to a file, a branch or another page. Not verified yet → "Not verified yet".
 
 **Small.** The visible body fits on one screen. Tests and verification detail go in `<details>` blocks, unless the template's slot rules them out.
 
@@ -56,7 +56,7 @@ Retries failed webhook deliveries with backoff instead of dropping them. Slice 2
 
 | Flow | Status | Evidence | Regression test |
 |---|---|---|---|
-| Endpoint returns 500, then 200 | Proved | [log](https://example.com/log1) | `retries until delivered` |
-| Endpoint keeps failing | Proved | [log](https://example.com/log2) | `marks endpoint failing` |
+| Endpoint returns 500, then 200 | Proved | `500 → retry in 1m → 200` | `retries until delivered` |
+| Endpoint keeps failing | Proved | `500 ×3 → endpoint marked failing` | `marks endpoint failing` |
 </details>
 ````

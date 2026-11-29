@@ -28,12 +28,13 @@ Within a stack, a slice starts when the one below it is built. Across stacks, it
 
 ## 3. Review
 
-When a stack's workers have all reported, post one line per PR, its link and status (Done, Unproved, Blocked), then each Blocked question with its options. Nothing else: risks, decisions beyond the plan and evidence are in the PR bodies, where the user reviews.
+When a stack's workers have all reported, post one line per PR, its link and status (Done: `meduza:verify` proved every Flow; Unproved with the count proved; Blocked), then each Blocked question with its options. Nothing else: risks, decisions beyond the plan and evidence are in the PR bodies, where the user reviews.
 
 ```
 S1 https://github.com/acme/app/pull/12 Done
-S2 https://github.com/acme/app/pull/13 Blocked
-S2: retry in the client or in the queue? (a) client, per D3 (b) queue, survives restarts
+S2 https://github.com/acme/app/pull/13 Unproved 3/6
+S3 https://github.com/acme/app/pull/14 Blocked
+S3: retry in the client or in the queue? (a) client, per D3 (b) queue, survives restarts
 ```
 
 Then hand off `/autofix-pr`, a Claude Code command only the user can run: one PR at a time, bottom to top, enter that PR's worktree and ask the user to run it or say skip. Elsewhere, ask the user to say when their comments are in, then rework that PR, telling the new worker its comments are in.

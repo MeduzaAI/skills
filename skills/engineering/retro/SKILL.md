@@ -17,7 +17,7 @@ From the conversation: one or more PRs, a project or stack (its PRs), one or mor
 
 ## Goal
 
-Done when every comment and correction in the sources is classified and routed, recurring ones are counted, the report is saved, and each approved improvement has landed (or has a draft PR) in its owner.
+Done when every comment and correction in the sources is classified and routed, recurring ones are counted, the report is saved, and each approved improvement has landed (or has a draft PR or a filed issue) in its owner.
 
 ## 1. Gather
 
@@ -52,12 +52,14 @@ The implementing agent has the most context pressure, the reviewing agent the le
 
 Rank by recurrence first (the same ask in different words counts as one theme, made N times), then by cost (redesign beats a rename).
 
-Write `retro.md` once, saved where the workspace keeps retros if it documents a place, otherwise `~/.agents/retros/<project-dir>/YYYY-MM-DD-<slug>.md`. Each theme is a heading opening with an id kept stable across rounds, `### T1 Builds new helpers instead of reusing the sibling's`, with:
+Write `retro.md` once, saved where the workspace keeps retros if it documents a place, otherwise `~/.agents/retros/<project-dir>/YYYY-MM-DD-<slug>.md`. When the work belongs to a tracker project, the retro lives there too, without asking: every issue the retro files goes in that project, and the final report is saved as a document on it (step 4). Each theme is a heading opening with an id kept stable across rounds, `### T1 Builds new helpers instead of reusing the sibling's`, with:
 
 - **headline**: the lesson in plain words, as what the agent does wrong. Never the comment text.
 - the evidence: quotes with links, and the reply that answered each;
 - the owner: the kind of fix, the repo, and the file, skill or check;
-- the concrete change as a **diff to the owner file**: the rule, check or skill text exactly as it would land.
+- the concrete change: a few lines of rule or skill text are shown as a **diff to the owner file**. Anything larger (a check, a fix, a product behaviour) is shown as the issue that will be filed: what must be true when it is done. Its builder writes the code.
+
+Proposed rule text is plain full sentences that a reader who missed the session understands on first read. It names nothing from this repo, product or case, and holds no examples: those stay in the evidence. Before the review page is built, a fresh subagent reads each proposed text alone and says what it would do; a text it misreads is rewritten.
 
 ## 4. Review and apply
 
@@ -67,16 +69,17 @@ The feedback is one line per theme, or `approve` alone to apply every theme as p
 
 - `T1: do`: apply it as proposed.
 - `T2: skip`: drop it; mark it skipped in `retro.md`.
-- `T3: route to the repo's lint config instead`, or reworded rule text: apply the user's version, to their owner, as written.
-- `T4: <any other comment>`, including a new owner with no change text yet: don't apply. Rework that theme in `retro.md` to meet the comment and rebuild the page for another round.
+- `T3: later`: nothing is changed; the theme is kept in the report under "Later", so the next retro can count it again if it recurs.
+- `T4: route to the repo's lint config instead`, or a comment that states the rule or the behaviour wanted: that is the final text. Apply it to its owner, tidied only for grammar, and show what landed.
+- `T5: <any other comment>` that leaves the change open, including a new owner with no change text yet: don't apply. Rework that theme in `retro.md` to meet the comment and rebuild the page for another round.
 
 Apply the settled themes right away; a later round shows only what is still open. A theme the feedback leaves out stays open.
 
-Nothing is changed before the user picks it. Each change lands in its owner: a repo change on its own branch with a draft PR in that repo (one repo, one PR; the same branch name when one change spans repos); a skill change via the skill-authoring skill when one is installed. When no theme is left to rework, save `retro.md` with each theme's outcome as the report.
+Nothing is changed before the user picks it. Each change lands in its owner: a repo change on its own branch with a draft PR in that repo (one repo, one PR; the same branch name when one change spans repos); a skill change via the skill-authoring skill when one is installed; a larger change as its issue, filed per the workspace's documented process. When no theme is left to rework, save `retro.md` with each theme's outcome as the report. A tracker project → save the report as a document on it last, when the links exist, with a link to each issue and pull request.
 
 ## Report
 
-Report path, the biggest lesson in one line, and per improvement where it went (PR link, skill, or left as a note).
+Report path or its document link, the biggest lesson in one line, and per improvement where it went (PR link, issue, skill, later, or left as a note).
 
 ## Common mistakes
 

@@ -23,7 +23,7 @@ Read how the repo runs the app and where its deployments live (`AGENTS.md`/`CLAU
 
 Set up the data, perform the steps, and check each step's expected result as you go, not only the end state. A flow's error cases are steps too. The repo or workspace ships its own demo-recording skill → record UI with it; it knows the app's auth, data and gated flows.
 
-- **Proved**: walked end to end on the real integrations the change touches, every step matched, evidence linked.
+- **Proved**: walked end to end on the real integrations the change touches, every step matched, evidence embedded.
 - **Broken**: the change was reached and a step did not match; expected vs actual, with evidence.
 - **Not walkable**: never got there (the app would not start, an auth wall, a destructive step nobody could approve, the changed integration mocked); name the cause and whether a code change could clear it, and put the flow in the human QA plan as exact steps with expected results, unless the repo requires its real path before merge (step 1).
 
@@ -46,7 +46,7 @@ Something the reader can watch or read without rerunning anything:
 
 On a shared environment create only the data you need and mark it as test data; anything you did not create counts as destructive. No secrets, tokens or personal data in evidence. Never commit recordings.
 
-Save evidence where the plan lives, as the conversation or the PR's links name it: attachments on the issue via the workspace's tracker workflow. A repo-file spec → beside it, uncommitted, links marked "local to the author", with API tables kept inline so a reviewer still sees the proof. No plan anywhere → tables and logs inline in the Verification section.
+Embed every piece of evidence in the PR's Verification section, so the reviewer sees it without leaving the PR: tables and logs as text, videos, GIFs and screenshots uploaded to the PR so they play or render in the body. Never a link to a file, a branch or another page. A medium you cannot upload from this environment → convert it to one you can (video → GIF or key frames); still none → say so in the visible status line with the file's local path, and ask the user to attach it.
 
 ## Report
 
